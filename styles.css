@@ -1,1 +1,155 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
 
+body {
+  background: radial-gradient(circle at 50% 0%, #172042 0%, #0b0f21 48%, #05070f 100%);
+  color: #f1f5f9;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Glass Panels */
+.glass-panel {
+  background: rgba(15, 22, 44, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.65);
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(24, 34, 66, 0.74), rgba(12, 17, 36, 0.88));
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.glass-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Cosmic Buttons */
+.btn-cosmic {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #9333ea 100%);
+  box-shadow: 0 0 22px rgba(124, 58, 237, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: all 0.18s ease;
+}
+.btn-cosmic:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-cosmic:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+.btn-cosmic:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-celestial {
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: all 0.18s ease;
+}
+.btn-celestial:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-celestial:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+.btn-celestial:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+.animate-spin-reverse {
+  animation: spinSlow 32s linear infinite reverse;
+}
+
+@keyframes revealPop {
+  0% { opacity: 0; transform: scale(0.65) translateY(16px); filter: blur(6px); }
+  70% { opacity: 1; transform: scale(1.04) translateY(-2px); filter: blur(0px); }
+  100% { opacity: 1; transform: scale(1) translateY(0px); filter: blur(0px); }
+}
+.animate-reveal {
+  animation: revealPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-6px, -4px) rotate(-0.6deg); }
+  30% { transform: translate(6px, 3px) rotate(0.6deg); }
+  45% { transform: translate(-5px, 4px) rotate(-0.4deg); }
+  60% { transform: translate(5px, -3px) rotate(0.4deg); }
+  75% { transform: translate(-3px, 2px) rotate(-0.2deg); }
+}
+.shake-effect {
+  animation: screenShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes flashOverlay {
+  0% { opacity: 0.78; }
+  100% { opacity: 0; }
+}
+.flash-active {
+  animation: flashOverlay 0.65s ease-out forwards;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.85); opacity: 0.75; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+.aura-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Silhouette for Undiscovered Codex Items */
+.silhouette-icon svg {
+  filter: brightness(0) invert(0.18) drop-shadow(0 0 6px rgba(148, 163, 184, 0.12));
+  opacity: 0.7;
+}
+
+/* Transcendent Prism Shimmer */
+@keyframes prismShift {
+  0% { filter: hue-rotate(0deg) brightness(1.05); }
+  50% { filter: hue-rotate(45deg) brightness(1.2); }
+  100% { filter: hue-rotate(0deg) brightness(1.05); }
+}
+.transcendent-glow {
+  animation: prismShift 4s ease-in-out infinite;
+}
